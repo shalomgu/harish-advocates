@@ -233,6 +233,17 @@ export type ArticlesVideoEntry = OwnerVideoEntry
 /** @deprecated Use OwnerVideosFile */
 export type ArticlesVideosFile = { heading: string; items: OwnerVideoEntry[] }
 
+/** Image article written by the admin UI onto the מאמרים ומדריכים page. */
+export interface OwnerArticleEntry {
+  title: string
+  file: string
+}
+
+/** Keys match src/content/owner-articles.json. */
+export interface OwnerArticlesFile {
+  articles: OwnerArticleEntry[]
+}
+
 export interface TipArticle {
   title: string
   // Optional deep-link slug. When the site is opened with ?guide=<slug>, the
