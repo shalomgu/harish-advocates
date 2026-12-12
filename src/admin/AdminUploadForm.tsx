@@ -15,6 +15,8 @@ export default function AdminUploadForm({ admin }: { admin: AdminState }) {
     setTarget,
     title,
     setTitle,
+    source,
+    setSource,
     file,
     setFile,
     fileKey,
@@ -83,7 +85,7 @@ export default function AdminUploadForm({ admin }: { admin: AdminState }) {
         </fieldset>
       ) : (
         <p className="admin-hint">
-          המאמר יתווסף לדף ״מאמרים ומדריכים״. הכותרת מופיעה מתחת לתמונה, ולחיצה על התמונה פותחת אותה בגדול.
+          המאמר יתווסף לדף ״מאמרים ומדריכים״. אותה תמונה משמשת גם כתמונה הממוזערת. הכותרת והמקור מופיעים מתחתיה, ולחיצה פותחת את התמונה בגדול.
         </p>
       )}
 
@@ -99,6 +101,21 @@ export default function AdminUploadForm({ admin }: { admin: AdminState }) {
           required
         />
       </label>
+
+      {kind === 'article' && (
+        <label className="admin-field">
+          <span>מקור</span>
+          <input
+            className="admin-input--rtl"
+            type="text"
+            value={source}
+            onChange={(e) => setSource(e.target.value)}
+            placeholder="לדוגמה: דה מרקר"
+            disabled={busy}
+            required
+          />
+        </label>
+      )}
 
       {kind === 'video' ? (
         <label className="admin-field">

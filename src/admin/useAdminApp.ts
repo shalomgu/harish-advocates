@@ -24,6 +24,7 @@ export function useAdminApp() {
   const [kind, setKind] = useState<ContentKind>('video')
   const [target, setTarget] = useState<OwnerVideoTarget>('infoVideos')
   const [title, setTitle] = useState('')
+  const [source, setSource] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [fileKey, setFileKey] = useState(0)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
@@ -63,6 +64,7 @@ export function useAdminApp() {
 
   function clearFile() {
     setTitle('')
+    setSource('')
     setFile(null)
     setFileKey((k) => k + 1)
   }
@@ -83,6 +85,12 @@ export function useAdminApp() {
       setStatus('יש להזין כותרת בעברית.')
       return
     }
+    const publication = source.trim()
+    if (kind === 'article' && !publication) {
+      setPhase('error')
+      setStatus('יש להזין מקור (לדוגמה: דה מרקר).')
+      return
+    }
     if (!file) {
       setPhase('error')
       setStatus(kind === 'article' ? 'יש לבחור תמונה של המאמר.' : 'יש לבחור קובץ MP4.')
@@ -90,7 +98,7 @@ export function useAdminApp() {
     }
 
     if (kind === 'article') {
-      await submitArticle(token, label, file)
+      await submitArticle(token, label, publication, file)
       return
     }
     await submitVideo(token, label, file)
@@ -134,7 +142,7 @@ export function useAdminApp() {
     }
   }
 
-  async function submitArticle(token: string, label: string, image: File) {
+  async function submitArticle(token: string, label: string, publication: string, image: File) {
     if (!isArticleImage(image)) {
       setPhase('error')
       setStatus('מותר להעלות תמונות JPG, PNG או WEBP בלבד.')
@@ -154,6 +162,7 @@ export function useAdminApp() {
       const result = await commitOwnerArticle({
         pat: token,
         title: label,
+        source: publication,
         file: image,
         filename,
         onProgress: setStatus,
@@ -217,6 +226,8 @@ export function useAdminApp() {
     setTarget,
     title,
     setTitle,
+    source,
+    setSource,
     file,
     setFile,
     fileKey,

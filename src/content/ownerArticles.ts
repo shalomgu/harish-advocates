@@ -11,8 +11,9 @@ function normalize(raw: unknown): OwnerArticlesFile {
       if (!item || typeof item !== 'object') return []
       const title = typeof item.title === 'string' ? item.title.trim() : ''
       const file = typeof item.file === 'string' ? item.file.trim() : ''
+      const source = typeof item.source === 'string' ? item.source.trim() : ''
       if (!title || !file) return []
-      return [{ title, file }]
+      return [source ? { title, file, source } : { title, file }]
     }),
   }
 }
@@ -22,7 +23,12 @@ const data = normalize(ownerArticlesJson)
 export function getOwnerArticles(): TipArticle[] {
   return data.articles.map((item) => {
     const url = asset(`articles/${item.file}`)
-    return { title: item.title, thumbnail: url, images: [url] }
+    return {
+      title: item.title,
+      thumbnail: url,
+      images: [url],
+      ...(item.source ? { source: item.source } : {}),
+    }
   })
 }
 
