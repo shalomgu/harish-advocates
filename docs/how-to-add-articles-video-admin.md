@@ -44,7 +44,7 @@ Optional env overrides:
 1. Open admin in Dev: [https://shalomgu.github.io/harish-advocates-dev/admin.html](https://shalomgu.github.io/harish-advocates-dev/admin.html)
 2. Paste the PAT.
 3. Choose **סרטון** and a target page, or **מאמר לדף מאמרים**.
-4. Enter a Hebrew title, then an MP4 or an article image → **שמירה ל־dev**.
+4. Enter a Hebrew title (and a source, for an article), then an MP4 or an article image → **שמירה ל־dev**. The uploaded image is also the card thumbnail.
 5. Confirm on the [dev flipbook](https://shalomgu.github.io/harish-advocates-dev/).
 
 
@@ -70,7 +70,7 @@ This promotes **only** owner videos and owner articles. It does **not** merge th
 | `public/assets/videos/<slug>.mp4` | New video on `dev`              |
 | `src/content/owner-videos.json`   | New item under the matching key |
 | `public/assets/articles/<slug>.jpg` | New article image on `dev`    |
-| `src/content/owner-articles.json` | New article (title + image) for מאמרים ומדריכים |
+| `src/content/owner-articles.json` | New article (title, source, image) for מאמרים ומדריכים |
 
 
 

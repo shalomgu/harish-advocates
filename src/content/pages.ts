@@ -237,6 +237,8 @@ export type ArticlesVideosFile = { heading: string; items: OwnerVideoEntry[] }
 export interface OwnerArticleEntry {
   title: string
   file: string
+  /** Publication name shown under the title, e.g. דה מרקר. */
+  source?: string
 }
 
 /** Keys match src/content/owner-articles.json. */

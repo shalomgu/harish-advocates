@@ -211,12 +211,13 @@ export type CommitArticleResult = {
 export async function commitOwnerArticle(opts: {
   pat: string
   title: string
+  source: string
   file: File
   filename: string
   onProgress?: (step: string) => void
 }): Promise<CommitArticleResult> {
   const pat = opts.pat.trim()
-  const { title, file, filename, onProgress } = opts
+  const { title, source, file, filename, onProgress } = opts
   const { owner, repo, branch } = githubConfig()
   const imagePath = `${ARTICLE_DIR}/${filename}`
 
@@ -254,7 +255,7 @@ export async function commitOwnerArticle(opts: {
   }
 
   const next = {
-    articles: [...current.articles, { title: title.trim(), file: filename }],
+    articles: [...current.articles, { title: title.trim(), source: source.trim(), file: filename }],
   }
 
   onProgress?.('מעלים את תמונת המאמר…')
